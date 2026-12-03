@@ -26,6 +26,7 @@ jobs:
           set +e
           : > report.txt
           cd mobile
+          chmod +x gradlew
           echo "### java" >> ../report.txt
           java -version >> ../report.txt 2>&1
           echo "### sdk" >> ../report.txt
