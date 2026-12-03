@@ -1,0 +1,9 @@
+# В репозитории всегда LF: Git сам нормализует окончания строк при коммите
+* text=auto
+
+# Бинарные файлы — без преобразований
+*.ico binary
+*.png binary
+*.exe binary
+*.dll binary
+*.zip binary
