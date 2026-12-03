@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    LIGHT-сборка: крошечный LofiFireplace.Light.exe (~2–3 МБ) на .NET Framework 4.8,
+    который предустановлен в Windows 10 1903+ и Windows 11 — доустанавливать
+    ничего не нужно. Минимальное потребление ОЗУ из двух сборок.
+    Исходники общие с FULL — подключены из ..\src.
+
+    Сборка (Windows/Linux/macOS):
+      dotnet publish -c Release
+      → bin\Release\net48\publish\LofiFireplace.Light.exe
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 предустановлен в Windows 10 (1903+) и Windows 11 —
+         поэтому LIGHT-сборка весит пару МБ и не требует ничего доустанавливать -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <DefineConstants>$(DefineConstants);NET48</DefineConstants>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <AssemblyName>LofiFireplace.Light</AssemblyName>
+    <RootNamespace>LofiFireplaceTray</RootNamespace>
+    <AssemblyTitle>Lofi Fireplace (LIGHT)</AssemblyTitle>
+    <Product>Lofi Fireplace</Product>
+    <Description>Lofi Fireplace — уютный трей-плеер YouTube без браузера (LIGHT: для встроенного в Windows .NET 4.8)</Description>
+    <ApplicationIcon>..\src\icon.ico</ApplicationIcon>
+    <ApplicationManifest>..\src\app.manifest</ApplicationManifest>
+
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Позволяет собирать net48 на любой ОС без установленного Windows -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="SharpCompress" Version="1.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <!-- Вшивает все DLL-зависимости внутрь одного exe -->
+    <PackageReference Include="Costura.Fody" Version="5.7.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Fody" Version="6.8.2">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\*.cs" />
+    <EmbeddedResource Include="..\src\icon.ico">
+      <LogicalName>LofiFireplaceTray.icon.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- Embed the exact MSBuild-generated redirects, not a hand-maintained copy. -->
+  <Target Name="EmbedRuntimeConfig" AfterTargets="GenerateBindingRedirectsUpdateAppConfig" BeforeTargets="PrepareResources" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'@(AppConfigWithTargetPath)' == ''" Text="Missing generated runtime config" />
+    <ItemGroup>
+      <EmbeddedResource Include="@(AppConfigWithTargetPath)" LogicalName="LofiFireplace.Light.Runtime.config" Type="Non-Resx" WithCulture="false" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CleanupEmbeddedLeftovers" AfterTargets="Publish">
+    <ItemGroup>
+      <LoosePdb Include="$(PublishDir)*.pdb" />
+      <LooseDll Include="$(PublishDir)*.dll" />
+    </ItemGroup>
+    <Delete Files="$(PublishDir)$(TargetFileName).config" />
+    <Delete Files="@(LoosePdb)" />
+    <Delete Files="@(LooseDll)" />
+  </Target>
+
+</Project>
