@@ -1,0 +1,46 @@
+name: Сообщение об ошибке
+description: Что-то работает не так, как ожидается
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за сообщение! Пожалуйста, заполните поля ниже — так проблему будет гораздо проще воспроизвести.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Что вы ожидали и что получили на самом деле?
+      placeholder: |
+        Шаги для воспроизведения:
+        1. Открыл панель плеера…
+        2. Нажал «Дальше»…
+        3. Получил ошибку…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия
+      description: "Например: 4.3.1, LIGHT"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options:
+        - Windows 11
+        - Windows 10
+        - Другая
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Лог
+      description: "ПКМ по значку в трее → «Дебаг / ошибки» → «Скопировать лог». Перед отправкой убедитесь, что в логе нет личных данных."
+      render: shell
+    validations:
+      required: false

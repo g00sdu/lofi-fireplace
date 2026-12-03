@@ -1,9 +1,15 @@
-# Lofi Fireplace
-
-![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4?logo=windows&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-Framework%204.8%20%2F%208.0-512BD4?logo=dotnet&logoColor=white)
-![WinForms](https://img.shields.io/badge/WinForms-system%20tray-5C2D91?logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/version-4.3.1-orange)
+<div align="center">
+  <img src="docs/icon.png" alt="Lofi Fireplace" width="128">
+  <h1>Lofi Fireplace</h1>
+  <p>
+    <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4?logo=windows&logoColor=white" alt="Platform">
+    <img src="https://img.shields.io/badge/.NET-Framework%204.8%20%2F%208.0-512BD4?logo=dotnet&logoColor=white" alt=".NET">
+    <img src="https://img.shields.io/badge/WinForms-system%20tray-5C2D91?logo=windows&logoColor=white" alt="WinForms">
+    <img src="https://img.shields.io/badge/version-4.3.1-orange" alt="Version">
+    <br>
+    <img src="https://github.com/g00sdu/lofi-fireplace/actions/workflows/build.yml/badge.svg?branch=main" alt="Build">
+  </p>
+</div>
 
 Фоновый YouTube-аудиоплеер для Windows — настольная версия **Lofi Fireplace 4.3.1**, компаньон мобильного [**Lofi Fireplace Mobile**](https://github.com/g00sdu/lofi-fireplace-mobile). Играет музыку, плейлисты и прямые эфиры YouTube без браузера и без открытого окна, управляется из системного трея и полностью совместим по формату резервных копий (JSON v2) с мобильной версией.
 
@@ -32,7 +38,7 @@
 
 ## Установка на ПК
 
-1. Скачайте готовый **`LofiFireplace-4.3.1-LIGHT.zip`** со страницы [Releases](../../releases) — это `LofiFireplace.Light.exe` (~2,2 МБ) для встроенного в Windows 10/11 .NET Framework 4.8. Если LIGHT не запускается, возьмите **`LofiFireplace-4.3.1-FULL.zip`** — там .NET 8 вшит внутрь EXE. Функции и звук идентичны.
+1. Скачайте готовый **`LofiFireplace.Light.exe`** (~2,2 МБ) со страницы [Releases](../../releases) — он работает на встроенном в Windows 10/11 .NET Framework 4.8. Если LIGHT не запускается, возьмите **`LofiFireplace.Full.exe`** (~64 МБ) — там .NET 8 вшит внутрь EXE. Функции и звук идентичны.
 2. Закройте прежнюю версию плеера через ПКМ по значку в трее → «Закрыть приложение».
 3. Положите EXE в постоянную папку (вне `%LOCALAPPDATA%\LofiFireplace`) и запустите. Настройки и библиотека из 4.x мигрируются автоматически.
 4. Найдите значок камина в трее: **ЛКМ** — панель плеера, **ПКМ** — полное меню. Если компоненты ещё не скачаны, нажмите **«Скачать компоненты»** (~57 МБ с GitHub: `yt-dlp`, `QuickJS-NG`, `mpv`) — без вашей команды сеть не используется.
@@ -43,6 +49,11 @@
 
 ```text
 LofiFireplace/
+├── .github/                   # GitHub Actions, шаблоны issue и PR
+│   ├── workflows/build.yml    # Проверки, сборка LIGHT/FULL и публикация релизов
+│   ├── ISSUE_TEMPLATE/        # Формы для баг-репортов и идей
+│   └── pull_request_template.md
+├── docs/icon.png              # Иконка приложения (PNG для README)
 ├── src/                       # Исходники приложения (общие для LIGHT и FULL)
 │   ├── Program.cs             # Точка входа, один экземпляр
 │   ├── Launcher.cs            # Установка рабочей копии в %LOCALAPPDATA%\LofiFireplace
@@ -83,6 +94,15 @@ dotnet publish full/LofiFireplace.Full.csproj -c Release -o package-full
 
 Готовые EXE появятся по путям:
 `package-light/LofiFireplace.Light.exe` и `package-full/LofiFireplace.Full.exe`
+
+### Публикация релиза
+
+При пуше тега вида `v4.3.1` workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) прогоняет проверки, собирает LIGHT и FULL и публикует GitHub Release с готовыми EXE:
+
+```bash
+git tag v4.3.1
+git push origin v4.3.1
+```
 
 Архитектура и путеводитель для разработчиков: [MAINTAINERS.md](MAINTAINERS.md). Журнал проверок и известные границы верификации: [AUDIT.md](AUDIT.md).
 
