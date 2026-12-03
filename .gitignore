@@ -1,5 +1,7 @@
 bin/
 obj/
 out/
+package-*/
 *.user
 .vs/
+.idea/
