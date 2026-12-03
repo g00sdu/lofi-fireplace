@@ -71,6 +71,7 @@ LofiFireplace/
 ├── light/                     # LIGHT-сборка: один EXE на .NET Framework 4.8 (Costura.Fody)
 ├── .config/dotnet-tools.json  # Локальный инструмент форматирования CSharpier
 ├── Directory.Build.props      # Единая версия для LIGHT, FULL и заголовка плеера
+├── CONTRIBUTING.md            # Сборка, проверки и правила для PR
 ├── AUDIT.md                   # Журнал проверок и границы верификации
 └── MAINTAINERS.md             # Архитектура и путеводитель по исходникам
 ```
@@ -104,7 +105,7 @@ git tag v4.3.1
 git push origin v4.3.1
 ```
 
-Архитектура и путеводитель для разработчиков: [MAINTAINERS.md](MAINTAINERS.md). Журнал проверок и известные границы верификации: [AUDIT.md](AUDIT.md).
+Архитектура и путеводитель для разработчиков: [MAINTAINERS.md](MAINTAINERS.md). Журнал проверок и известные границы верификации: [AUDIT.md](AUDIT.md). Как прислать изменения: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
