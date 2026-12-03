@@ -28,9 +28,11 @@ dotnet publish full/LofiFireplace.Full.csproj -c Release -o package-full
 
 ```bash
 dotnet tool restore
-dotnet csharpier check .   # проверить форматирование
-dotnet csharpier .         # отформатировать
+dotnet csharpier --check .   # проверить форматирование
+dotnet csharpier .           # отформатировать
 ```
+
+Форматирование пока не проверяется в CI, поэтому прогоняйте его локально перед отправкой PR.
 
 ## Pull request
 
