@@ -1,0 +1,6 @@
+<Project>
+  <!-- Единая версия для LIGHT, FULL, журнала и заголовка плеера. -->
+  <PropertyGroup>
+    <Version>4.3.1</Version>
+  </PropertyGroup>
+</Project>

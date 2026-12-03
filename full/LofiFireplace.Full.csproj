@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FULL-сборка: один самодостаточный LofiFireplace.Full.exe на базе .NET 8.
+    Ничего устанавливать не нужно вообще (.NET вшит внутрь).
+    Исходники общие с LIGHT — подключены из ..\src.
+
+    Сборка (Windows/Linux/macOS):
+      dotnet publish -c Release -r win-x64
+      → bin\Release\net8.0-windows\win-x64\publish\LofiFireplace.Full.exe
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <!-- Позволяет собирать Windows-билд на любой ОС (на Windows не мешает) -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <AssemblyName>LofiFireplace.Full</AssemblyName>
+    <RootNamespace>LofiFireplaceTray</RootNamespace>
+    <AssemblyTitle>Lofi Fireplace (FULL)</AssemblyTitle>
+    <Product>Lofi Fireplace</Product>
+    <Description>Lofi Fireplace — уютный трей-плеер YouTube без браузера (FULL: .NET вшит)</Description>
+    <ApplicationIcon>..\src\icon.ico</ApplicationIcon>
+
+    <!-- DPI: интерфейс не «плывёт» на масштабировании 125/150% -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+
+    <!-- Один сжатый exe: .NET не нужен вообще.
+         IncludeNativeLibrariesForSelfExtract — нативные dll рантайма тоже
+         вшиваются в единственный exe (иначе в publish лежит 5 лишних файлов) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\*.cs" />
+    <EmbeddedResource Include="..\src\icon.ico">
+      <LogicalName>LofiFireplaceTray.icon.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Одноразовая распаковка mpv.7z при установке компонентов -->
+    <PackageReference Include="SharpCompress" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>
