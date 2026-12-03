@@ -1,0 +1,30 @@
+name: Идея / улучшение
+description: Предложить новую функцию или изменение
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за идею! Опишите, какую задачу она решает.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решит
+      description: "Например: «Хочу, чтобы плеер выключался сам через 30 минут»."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Что предлагаете
+      description: Как это могло бы выглядеть в приложении?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Пробовали ли вы обойти это другим способом?
+    validations:
+      required: false
