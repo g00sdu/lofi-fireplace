@@ -51,6 +51,9 @@ internal sealed partial class TrayAppContext : ApplicationContext
     private string _statusText = "запуск...";
     private string _nowPlayingTitle = "—";
     private bool _isPaused;
+    // Время последней команды паузы от самого приложения: mpv применяет её асинхронно,
+    // и CommandGraceSeconds после неё состояние mpv ещё не считается внешним.
+    private DateTime _lastPauseCommandUtc = DateTime.MinValue;
     private volatile bool _shuttingDown;
     private bool _toolsReady;
     private int _consecutiveFails;
