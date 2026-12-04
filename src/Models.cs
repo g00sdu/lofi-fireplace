@@ -71,5 +71,8 @@ internal static class AppDefaults
 
 internal sealed record VideoResult(string Title, string Url);
 
-/// <summary>Снимок позиции воспроизведения mpv (Duration == null для прямого эфира или пока поток загружается).</summary>
-internal readonly record struct PlaybackProgress(double Position, double? Duration);
+/// <summary>
+/// Снимок состояния mpv: позиция, длительность (null для прямого эфира или пока поток загружается)
+/// и фактическая пауза (null — если запрос pause не ответил).
+/// </summary>
+internal readonly record struct PlaybackProgress(double Position, double? Duration, bool? Paused);
