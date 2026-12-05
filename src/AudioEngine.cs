@@ -36,13 +36,14 @@ internal static class MpvPipe
     }
 
     /// <summary>
-    /// Запрашивает time-pos и duration за одно подключение к каналу.
+    /// Запрашивает time-pos, duration и pause за одно подключение к каналу.
     /// Игнорирует асинхронные события mpv ("event"), дожидаясь ответов по request_id.
     /// </summary>
     public static async Task<PlaybackProgress?> QueryProgressAsync(string pipeName)
     {
         const int posReqId = 101;
         const int durReqId = 102;
+        const int pauseReqId = 103;
 
         try
         {
@@ -58,19 +59,24 @@ internal static class MpvPipe
             await writer.WriteAsync(
                 "{\"command\":[\"get_property\",\"time-pos\"],\"request_id\":101}\n"
                     + "{\"command\":[\"get_property\",\"duration\"],\"request_id\":102}\n"
+                    + "{\"command\":[\"get_property\",\"pause\"],\"request_id\":103}\n"
             );
             await writer.FlushAsync();
 
             using var reader = new StreamReader(pipe, Encoding.UTF8, false, 512, leaveOpen: true);
             bool gotPos = false;
             bool gotDur = false;
+            bool gotPause = false;
             double? pos = null;
             double? dur = null;
+            bool? paused = null;
 
             var deadline = Stopwatch.StartNew();
             const int totalTimeoutMs = 900;
 
-            while ((!gotPos || !gotDur) && deadline.ElapsedMilliseconds < totalTimeoutMs)
+            while (
+                (!gotPos || !gotDur || !gotPause) && deadline.ElapsedMilliseconds < totalTimeoutMs
+            )
             {
                 int remaining = totalTimeoutMs - (int)deadline.ElapsedMilliseconds;
                 if (remaining <= 0)
@@ -113,12 +119,23 @@ internal static class MpvPipe
                         gotDur = true;
                         dur = num.HasValue && num.Value > 0 ? num : null;
                     }
+                    else if (id == pauseReqId)
+                    {
+                        gotPause = true;
+                        if (
+                            root.TryGetProperty("data", out var flag)
+                            && flag.ValueKind == JsonValueKind.True
+                        )
+                            paused = true;
+                        else if (flag.ValueKind == JsonValueKind.False)
+                            paused = false;
+                    }
                 }
                 catch { }
             }
 
             if (pos.HasValue && !double.IsNaN(pos.Value) && pos.Value >= 0)
-                return new PlaybackProgress(pos.Value, dur);
+                return new PlaybackProgress(pos.Value, dur, paused);
         }
         catch { }
 

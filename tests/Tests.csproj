@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../src/ProfileFiles.cs;../src/MediaLinks.cs;../src/MpvPackage.cs;../src/PlaybackAvailability.cs;../src/PlaybackLog.cs;../src/Models.cs;../src/DockGeometry.cs;../src/FavoriteRound.cs;../src/SearchThemeStore.cs;../src/TimeFormat.cs;../src/LibraryData.cs" />
+    <Compile Include="../src/ProfileFiles.cs;../src/MediaLinks.cs;../src/MpvPackage.cs;../src/PlaybackAvailability.cs;../src/PlaybackLog.cs;../src/Models.cs;../src/DockGeometry.cs;../src/FavoriteRound.cs;../src/SearchThemeStore.cs;../src/TimeFormat.cs;../src/LibraryData.cs;../src/PauseSync.cs" />
     <PackageReference Include="SharpCompress" Version="1.0.0" />
   </ItemGroup>
 </Project>
