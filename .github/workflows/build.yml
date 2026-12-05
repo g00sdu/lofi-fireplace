@@ -55,11 +55,20 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          # У шага нет checkout, без этого gh не находит репозиторий и падает на "not a git repository".
+          GH_REPO: ${{ github.repository }}
         run: |
           LIGHT=$(find dist -type f -name 'LofiFireplace.Light.exe' | head -n 1)
           FULL=$(find dist -type f -name 'LofiFireplace.Full.exe' | head -n 1)
-          test -n "$LIGHT" -a -n "$FULL"
-          gh release create "$GITHUB_REF_NAME" \
-            --title "Lofi Fireplace ${GITHUB_REF_NAME#v}" \
-            --generate-notes \
-            "$LIGHT" "$FULL"
+          if [ -z "$LIGHT" ] || [ -z "$FULL" ]; then
+            echo "::error::EXE not found under dist: $(find dist -type f 2>/dev/null | head -20 | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! OUT=$(gh release create "$GITHUB_REF_NAME" \
+              --title "Lofi Fireplace ${GITHUB_REF_NAME#v}" \
+              --generate-notes \
+              "$LIGHT" "$FULL" 2>&1); then
+            echo "::error::gh release create failed: $(printf '%s' "$OUT" | tr '\n' ' ' | cut -c1-800)"
+            exit 1
+          fi
+          printf '%s\n' "$OUT"
