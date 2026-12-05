@@ -276,6 +276,41 @@ try
     Check(TimeFormat.ClampSeek(200, 120) == 119.5, "clamp seek near end");
     Check(TimeFormat.ClampSeek(45, 0) == 45, "clamp seek with unknown duration");
 
+    // --- PauseSync: подхват паузы от внешних источников (SMTC, кнопки наушников) ---
+    var syncNow = new DateTime(2026, 12, 4, 12, 0, 0, DateTimeKind.Utc);
+    Check(
+        PauseSync.NextPauseState(null, false, DateTime.MinValue, syncNow) == null,
+        "unknown mpv pause leaves app state untouched"
+    );
+    Check(
+        PauseSync.NextPauseState(true, true, DateTime.MinValue, syncNow) == null,
+        "agreed pause needs no change"
+    );
+    Check(
+        PauseSync.NextPauseState(false, false, DateTime.MinValue, syncNow) == null,
+        "agreed play needs no change"
+    );
+    Check(
+        PauseSync.NextPauseState(true, false, DateTime.MinValue, syncNow) == true,
+        "external pause from headphones is adopted"
+    );
+    Check(
+        PauseSync.NextPauseState(false, true, DateTime.MinValue, syncNow) == false,
+        "external resume from headphones is adopted"
+    );
+    Check(
+        PauseSync.NextPauseState(true, false, syncNow.AddSeconds(-1), syncNow) == null,
+        "own pause command still applying is not treated as external"
+    );
+    Check(
+        PauseSync.NextPauseState(false, true, syncNow.AddSeconds(-1), syncNow) == null,
+        "own resume command still applying is not treated as external"
+    );
+    Check(
+        PauseSync.NextPauseState(false, true, syncNow.AddSeconds(-5), syncNow) == false,
+        "state after own pause command yields to mpv once grace expired"
+    );
+
     // --- Profile defaults & DockGeometry ---
     var fresh = JsonSerializer.Deserialize<AppSettings>("{}")!;
     Check(!fresh.EnableNotifications && !fresh.LoopVideo, "quiet profile defaults");

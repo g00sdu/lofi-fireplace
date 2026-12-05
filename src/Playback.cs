@@ -381,6 +381,7 @@ internal sealed partial class TrayAppContext
             return;
         StopProgressTimer();
         _isPaused = false;
+        _lastPauseCommandUtc = DateTime.MinValue;
         ResetProgressState();
         UpdatePlayTransport();
 
@@ -473,16 +474,43 @@ internal sealed partial class TrayAppContext
         }
 
         _isPaused = !_isPaused;
-        if (_isPaused)
-            StopProgressTimer();
-        else
-        {
-            ResetWatchdogCounters();
-            StartOrUpdateProgressTimer();
-        }
+        _lastPauseCommandUtc = DateTime.UtcNow;
+        // Таймер на паузе не останавливаем: он медленно сверяет pause с mpv,
+        // чтобы подхватить внешнее продолжение (кнопки наушников, медиа-клавиши).
+        ResetWatchdogCounters();
+        StartOrUpdateProgressTimer();
         engine.SetPaused(_isPaused);
         UpdatePlayTransport();
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Подхватывает паузу, поставленную вне приложения (кнопки наушников, медиа-клавиши,
+    /// окно плеера): mpv меняет pause сам через SMTC, и без синхронизации кнопка не
+    /// переключается, а сторож зависаний перезапускает «зависший» трек примерно через 20 секунд.
+    /// </summary>
+    private void SyncMpvPauseState(bool? mpvPaused)
+    {
+        if (_shuttingDown)
+            return;
+        bool? next = PauseSync.NextPauseState(
+            mpvPaused,
+            _isPaused,
+            _lastPauseCommandUtc,
+            DateTime.UtcNow
+        );
+        if (!next.HasValue)
+            return;
+
+        _isPaused = next.Value;
+        ResetWatchdogCounters();
+        StartOrUpdateProgressTimer();
+        UpdatePlayTransport();
+        Log(
+            _isPaused
+                ? "Пауза от внешнего устройства (наушники/медиа-клавиши) — принята."
+                : "Продолжение от внешнего устройства (наушники/медиа-клавиши) — принято."
+        );
     }
 
     /// <summary>Перемотка на относительное смещение (например, -10 или +10 секунд).</summary>
@@ -546,6 +574,7 @@ internal sealed partial class TrayAppContext
         }
         catch { }
         _isPaused = false;
+        _lastPauseCommandUtc = DateTime.MinValue;
         _currentUrl = null;
         _currentQueueTrack = null;
         ResetProgressState();

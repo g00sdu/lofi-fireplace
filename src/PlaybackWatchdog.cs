@@ -6,9 +6,10 @@ namespace LofiFireplaceTray;
 
 /// <summary>
 /// Единый цикл опроса позиции mpv и сторожа зависаний:
-/// - когда панель закрыта (фон), опрос идёт раз в 5 сек только для сторожа;
-/// - когда панель открыта и трек играет, опрос идёт раз в 1 сек и питает и прогресс-бар, и сторож;
-/// - на паузе и в простое IPC-опрос не выполняется.
+/// - когда панель закрыта (фон), опрос идёт раз в 5 сек;
+/// - когда панель открыта, опрос идёт раз в 1 сек и питает и прогресс-бар, и сторож;
+/// - на паузе опрос продолжается только ради синхронизации pause с mpv (внешние кнопки
+///   и медиа-клавиши ставят паузу сами), данные на паузе сторожу не передаются.
 /// </summary>
 internal sealed partial class TrayAppContext
 {
@@ -78,7 +79,10 @@ internal sealed partial class TrayAppContext
             if (_shuttingDown)
                 return;
 
-            bool shouldRun = _engine is { IsActive: true } && !_isPaused;
+            // На паузе опрос не останавливаем: mpv меняет pause сам (SMTC, кнопки
+            // наушников), и без медленного опроса приложение не заметит ни внешнюю
+            // паузу, ни внешнее продолжение. Сторожу данные на паузе не передаются.
+            bool shouldRun = _engine is { IsActive: true };
             if (!shouldRun)
             {
                 _progressTimer?.Stop();
@@ -134,6 +138,10 @@ internal sealed partial class TrayAppContext
             if (progress.Value.Duration.HasValue && progress.Value.Duration.Value > 0)
                 _trackDuration = progress.Value.Duration.Value;
             _hasPosition = true;
+
+            // Внешняя пауза/продолжение (наушники, медиа-клавиши через SMTC) —
+            // подхватываем состояние mpv до того, как сторож решит, что поток завис.
+            SyncMpvPauseState(progress.Value.Paused);
 
             if (_flyoutNeedsProgress)
                 NotifyProgressChanged();
