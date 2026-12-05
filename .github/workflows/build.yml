@@ -56,7 +56,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          LIGHT=$(find dist -type f -name 'LofiFireplace.Light.exe' | head -n 1)
+          FULL=$(find dist -type f -name 'LofiFireplace.Full.exe' | head -n 1)
+          test -n "$LIGHT" -a -n "$FULL"
           gh release create "$GITHUB_REF_NAME" \
             --title "Lofi Fireplace ${GITHUB_REF_NAME#v}" \
             --generate-notes \
-            dist/LofiFireplace.Light.exe dist/LofiFireplace.Full.exe
+            "$LIGHT" "$FULL"
