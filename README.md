@@ -5,13 +5,13 @@
     <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4?logo=windows&logoColor=white" alt="Platform">
     <img src="https://img.shields.io/badge/.NET-Framework%204.8%20%2F%208.0-512BD4?logo=dotnet&logoColor=white" alt=".NET">
     <img src="https://img.shields.io/badge/WinForms-system%20tray-5C2D91?logo=windows&logoColor=white" alt="WinForms">
-    <img src="https://img.shields.io/badge/version-4.3.1-orange" alt="Version">
+    <img src="https://img.shields.io/badge/version-4.3.2-orange" alt="Version">
     <br>
     <img src="https://github.com/g00sdu/lofi-fireplace/actions/workflows/build.yml/badge.svg?branch=main" alt="Build">
   </p>
 </div>
 
-Фоновый YouTube-аудиоплеер для Windows — настольная версия **Lofi Fireplace 4.3.1**, компаньон мобильного [**Lofi Fireplace Mobile**](https://github.com/g00sdu/lofi-fireplace-mobile). Играет музыку, плейлисты и прямые эфиры YouTube без браузера и без открытого окна, управляется из системного трея и полностью совместим по формату резервных копий (JSON v2) с мобильной версией.
+Фоновый YouTube-аудиоплеер для Windows — настольная версия **Lofi Fireplace 4.3.2**, компаньон мобильного [**Lofi Fireplace Mobile**](https://github.com/g00sdu/lofi-fireplace-mobile). Играет музыку, плейлисты и прямые эфиры YouTube без браузера и без открытого окна, управляется из системного трея и полностью совместим по формату резервных копий (JSON v2) с мобильной версией.
 
 ---
 
@@ -98,11 +98,11 @@ dotnet publish full/LofiFireplace.Full.csproj -c Release -o package-full
 
 ### Публикация релиза
 
-При пуше тега вида `v4.3.1` workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) прогоняет проверки, собирает LIGHT и FULL и публикует GitHub Release с готовыми EXE:
+При пуше тега вида `v4.3.2` workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) прогоняет проверки, собирает LIGHT и FULL и публикует GitHub Release с готовыми EXE:
 
 ```bash
-git tag v4.3.1
-git push origin v4.3.1
+git tag v4.3.2
+git push origin v4.3.2
 ```
 
 Архитектура и путеводитель для разработчиков: [MAINTAINERS.md](MAINTAINERS.md). Журнал проверок и известные границы верификации: [AUDIT.md](AUDIT.md). Как прислать изменения: [CONTRIBUTING.md](CONTRIBUTING.md).
